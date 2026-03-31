@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Montallantas El Indio · Ruedas, Motos y Ciclas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a2f2f;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+      color: white;
+      scroll-behavior: smooth;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    .menu {
+      background: #1e3a3a;
+      border-bottom: 4px solid #f4a261;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .menu a, .menu button {
+      color: white;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .menu a:hover, .menu button:hover { color: #f4a261; }
+    .menu-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .menu-links.desktop { display: flex; }
+    .menu-links.mobile {
+      display: none;
+      flex-direction: column;
+      background: #1e3a3a;
+      padding: 20px;
+      border-radius: 28px;
+      margin-top: 10px;
+      gap: 14px;
+      position: absolute;
+      top: 70px;
+      right: 10px;
+      width: 220px;
+      z-index: 200;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+      border: 1px solid #f4a26180;
+    }
+    .menu-links.mobile a, .menu-links.mobile button {
+      display: block;
+      padding: 8px 0;
+      font-size: 1.1rem;
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #f4a261;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .menu-links.desktop { display: none; }
+      .menu-btn { display: block; }
+    }
+
+    /* PORTADA PRINCIPAL: auto y rines */
+    .portada {
+      width: 100%;
+      background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 32px;
+      margin-bottom: 30px;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .portada::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(10,47,47,0.3) 0%, rgba(0,0,0,0.4) 100%);
+      border-radius: 32px;
+      pointer-events: none;
+    }
+    .portada-text {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px;
+      border-radius: 40px;
+      z-index: 2;
+      font-size: 14px;
+      font-weight: bold;
+      border-left: 3px solid #f4a261;
+    }
+    .portada-text i {
+      color: #f4a261;
+      margin-right: 8px;
+    }
+
+    /* CARRUSEL */
+    .carrusel-container {
+      position: relative;
+      width: 100%;
+      margin: 30px 0;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+    .carrusel-slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .carrusel-slide {
+      min-width: 100%;
+      aspect-ratio: 16 / 9;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .carrusel-slide::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(10,47,47,0.3) 0%, rgba(0,0,0,0.4) 100%);
+      pointer-events: none;
+    }
+    .carrusel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 10px 18px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .carrusel-btn:hover {
+      background: #f4a261;
+      color: #0a2f2f;
+    }
+    .btn-prev { left: 15px; }
+    .btn-next { right: 15px; }
+    .carrusel-dots {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dot.active {
+      background: #f4a261;
+      transform: scale(1.2);
+    }
+    @media (max-width: 640px) {
+      .carrusel-btn { font-size: 1.2rem; padding: 6px 12px; }
+      .portada-text { font-size: 10px; bottom: 12px; left: 12px; padding: 6px 12px; }
+    }
+    
+    .card {
+      background: #1e3a3a;
+      padding: 28px;
+      border-radius: 28px;
+      border-left: 6px solid #f4a261;
+      margin-bottom: 28px;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.3);
+      background: #225454;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+      margin: 35px 0;
+    }
+    .servicio-item {
+      background: #2a4f4f;
+      padding: 24px 18px;
+      border-radius: 28px;
+      text-align: center;
+      transition: 0.25s;
+      border-bottom: 3px solid #f4a26180;
+    }
+    .servicio-item i {
+      font-size: 2.8rem;
+      color: #f4a261;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+    .servicio-item:hover {
+      background: #3a6f6f;
+      transform: translateY(-5px);
+      border-bottom-color: #f4a261;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      border-top: 2px solid #f4a261;
+      margin-top: 40px;
+      color: #cbd5e1;
+    }
+    .btn-wa {
+      background: #25D366;
+      padding: 12px 28px;
+      border-radius: 40px;
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      transition: 0.2s;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .btn-wa:hover {
+      background: #1da957;
+      transform: scale(1.02);
+    }
+    .valor-item {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .flex-center {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 15px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- MENÚ CON LOGO DEL CACIQUITO / INDIO -->
+  <div class="menu">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="background: #f4a261; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f4a261;">
+       <i class="fas fa-feather-alt" style="font-size: 26px; color: #1e3a3a;"></i>
+      </div>
+      <span style="font-weight: bold; color: #f4a261; font-size: 1.3rem;">🛞 MONTALLANTAS EL INDIO</span>
+    </div>    <div class="menu-links desktop">
+      <a href="#inicio"><i class="fas fa-home"></i> INICIO</a>
+      <a href="#nosotros"><i class="fas fa-users"></i> NOSOTROS</a>
+      <a href="#contacto"><i class="fas fa-phone-alt"></i> CONTACTO</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  </div>
+
+  <div id="mobileMenu" class="menu-links mobile">
+    <a href="#inicio"><i class="fas fa-home"></i> INICIO</a>
+    <a href="#nosotros"><i class="fas fa-users"></i> NOSOTROS</a>
+    <a href="#contacto"><i class="fas fa-phone-alt"></i> CONTACTO</a>
+  </div>
+
+  <!-- PORTADA 1: AUTO Y RINES -->
+  <div id="inicio" class="portada">
+    <div class="portada-text">
+      <i class="fas fa-car"></i> Rines para autos
+    </div>
+  </div>
+
+  <!-- CARRUSEL CON 3 FOTOS: portada-1.jpg, portada-2.jpg, portada-3.jpg -->
+  <div class="carrusel-container">
+    <div class="carrusel-slides" id="carruselSlides">
+      <div class="carrusel-slide" style="background-image: url('portada-1.jpg');">
+        <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); padding: 8px 18px; border-radius: 40px; font-size: 14px; font-weight: bold; z-index: 2;">
+         <i class="fas fa-bicycle" style="color: #f4a261;"></i> Bicicletas de ruta
+        </div>
+      </div>
+      <div class="carrusel-slide" style="background-image: url('portada-2.jpg');">
+        <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); padding: 8px 18px; border-radius: 40px; font-size: 14px; font-weight: bold; z-index: 2;">
+         <i class="fas fa-circle" style="color: #f4a261; font-size: 14px;"></i> 
+<i class="fas fa-tire" style="color: #f4a261;"></i> Todo en rines usados y  nuevos
+        </div>
+      </div>
+      <div class="carrusel-slide" style="background-image: url('portada-3.jpg');">
+        <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); padding: 8px 18px; border-radius: 40px; font-size: 14px; font-weight: bold; z-index: 2;">
+          <i class="fas fa-car" style="color: #f4a261;"></i> <i class="fas fa-bicycle" style="color: #f4a261;"></i> Motos deportivas
+        </div>
+      </div>
+    </div>
+    <button class="carrusel-btn btn-prev" id="btnPrev">❮</button>
+    <button class="carrusel-btn btn-next" id="btnNext">❯</button>
+    <div class="carrusel-dots" id="carruselDots"></div>
+  </div>
+
+  <!-- SECCIÓN NOSOTROS -->
+  <div id="nosotros">
+    <div class="card">
+      <h2 style="color: #f4a261; display: flex; align-items: center; gap: 10px;"><i class="fas fa-bullseye"></i> MISIÓN</h2>
+      <p class="mt-2 leading-relaxed">Brindar a nuestros clientes la mejor solución en movilidad, ofreciendo una amplia variedad de llantas, ruedas y ciclas de alta calidad. Nos especializamos en montallantas, venta de repuestos y asesoramiento personalizado para que cada cliente encuentre lo que necesita al mejor precio. Trabajamos con responsabilidad, honestidad y siempre pensando en la seguridad de quienes confían en nosotros. En nuestro taller encontrarás desde bicicletas urbanas hasta rines deportivos con instalación experta.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="color: #f4a261; display: flex; gap: 10px;"><i class="fas fa-eye"></i> VISIÓN</h2>
+      <p class="leading-relaxed">Ser el referente principal en Cúcuta y el norte de Santander en el servicio de montallantas, venta de llantas y ciclas. Queremos ser reconocidos por nuestra calidad, variedad, atención cercana y compromiso con la comunidad. Aspiramos a crecer junto a nuestros clientes, innovando en servicios y manteniendo siempre la esencia del trabajo bien hecho. Para 2030 queremos ampliar nuestro taller y convertirnos en un centro de movilidad integral.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="color: #f4a261; display: flex; gap: 10px;"><i class="fas fa-star"></i> VALORES</h2>
+      <div style="display: grid; gap: 18px; margin-top: 20px;">
+        <div class="valor-item"><span style="font-size: 1.5rem;">✅</span> <strong style="color: #f4a261; min-width: 100px;">Honestidad:</strong> Transparencia en precios y en cada recomendación.</div>
+        <div class="valor-item"><span style="font-size: 1.5rem;">🔧</span> <strong style="color: #f4a261;">Calidad:</strong> Productos duraderos y servicios confiables, desde llantas de alto rendimiento hasta bicicletas certificadas.</div>
+        <div class="valor-item"><span style="font-size: 1.5rem;">🤝</span> <strong style="color: #f4a261;">Servicio:</strong> Atención rápida, amable y personalizada, con técnicos especializados en montallantas y mecánica de bicicletas.</div>
+        <div class="valor-item"><span style="font-size: 1.5rem;">🔒</span> <strong style="color: #f4a261;">Compromiso:</strong> Con la seguridad de nuestros clientes y su movilidad, garantizando instalaciones profesionales.</div>
+        <div class="valor-item"><span style="font-size: 1.5rem;">❤️</span> <strong style="color: #f4a261;">Pasión:</strong> Por lo que hacemos, porque nos gusta ayudar a que la gente siga rodando, ya sea en auto, moto o bicicleta.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div class="grid-cards">
+    <div class="servicio-item">
+      <i class="fas fa-tools"></i>
+      <h3 class="text-xl font-bold">Montallantas</h3>
+      <p>Servicio rápido y profesional, cambio y reparación de llantas para carro, moto y bicicleta. Desmontaje hidráulico sin dañar tus rines.</p>
+    </div>
+    <div class="servicio-item">
+      <i class="fas fa-exchange-alt"></i>
+      <h3 class="text-xl font-bold">Compra y Venta</h3>
+      <p>Amplio stock de llantas nuevas y usadas en buen estado. También compramos las que ya no uses. ¡Rines de acero y aluminio disponibles!</p>
+    </div>
+    <div class="servicio-item">
+      <i class="fas fa-bicycle"></i>
+      <h3 class="text-xl font-bold">Ciclas y Ruedas</h3>
+      <p>Venta de bicicletas urbanas, montaña, ruta, y accesorios. Aros, llantas para bici, cámaras, parrillas y más. Asesoría experta.</p>
+    </div>
+    <div class="servicio-item">
+      <i class="fas fa-charging-station"></i>
+      <h3 class="text-xl font-bold">Alineación y Balanceo</h3>
+      <p>Prolonga la vida de tus llantas con nuestro servicio de alineación y balanceo de precisión. También realizamos centrado de ruedas de bicicleta.</p>
+    </div>
+  </div>
+  
+  <div class="card" style="text-align: center; background: #1e3a3a;">
+    <h3 style="color: #f4a261; font-size: 1.6rem;"><i class="fas fa-images"></i> Nuestro Taller · Especialistas en Rines, Motos y Bicicletas</h3>
+    <p class="mb-4">En nuestras instalaciones encontrarás equipos de última generación para montallantas, además de una sección dedicada a ciclismo con más de 30 modelos de bicicletas y cientos de rines originales. ¡Ven y compruébalo!</p>
+    <div class="flex-center">
+      <div><i class="fas fa-motorcycle fa-2x text-[#f4a261]"></i><p class="text-sm">Motos y rines</p></div>
+      <div><i class="fas fa-car fa-2x text-[#f4a261]"></i><p class="text-sm">Rines deportivos</p></div>
+      <div><i class="fas fa-bicycle fa-2x text-[#f4a261]"></i><p class="text-sm">Bicicletas nuevas</p></div>
+      <div><i class="fas fa-cogs fa-2x text-[#f4a261]"></i><p class="text-sm">Aros y accesorios</p></div>
+    </div>
+  </div>
+
+  <div id="contacto" class="card" style="text-align: center;">
+    <h2 style="color: #f4a261;"><i class="fas fa-map-pin"></i> 📍 CONTACTO Y UBICACIÓN</h2>
+    <p style="font-size: 1.5rem; color: #f4a261; font-weight: 500;"><i class="fas fa-map-marker-alt"></i> Av. 6ta entre 3ra y 4ta, No. 3-58</p>
+    <p>Barrio El Callejón · Cúcuta, Colombia</p>
+    <p class="mt-3"><i class="fas fa-clock"></i> Horario: Lunes a Sábado 8:00 am – 6:30 pm · Domingos con cita previa</p>
+    <p class="mt-2"><i class="fas fa-store"></i> ¡Visítanos y conoce nuestro showroom de llantas, motos y bicicletas!</p>
+    <p class="mt-2">📞 Próximamente línea telefónica fija · Mientras tanto, contáctanos por WhatsApp o acércate al taller.</p>
+    <div class="flex justify-center gap-4 mt-5">
+      <a href="https://wa.me/573244913371?text=Hola,%20vi%20su%20sitio%20web%20y%20quiero%20información%20sobre%20llantas,%20motos%20o%20ciclas" class="btn-wa" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp fa-lg"></i> WhatsApp Directo
+      </a>
+    </div>
+    <div class="mt-4 text-sm text-gray-300">
+      <i class="fas fa-motorcycle"></i> <i class="fas fa-bicycle"></i> Pregunta por nuestras promociones en motos, bicicletas y rines deportivos.
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Montallantas El Indio · Calidad y confianza en cada servicio · Especialistas en ruedas, motos y ciclas</p>
+    <p style="font-size: 0.8rem; margin-top: 8px;">📍 Taller propio: Av. 6ta entre 3ra y 4ta, N° 3-58 · Cúcuta</p>
+    <p style="font-size: 0.75rem; margin-top: 5px;">Diseño y desarrollo: NGE Tarjetas Digitales</p>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // Menú hamburguesa
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(menuBtn && mobileMenu) {
+      mobileMenu.style.display = 'none';
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobileMenu.style.display = mobileMenu.style.display === 'none' ? 'flex' : 'none';
+      });
+      document.querySelectorAll('#mobileMenu a').forEach(link => {
+        link.addEventListener('click', () => { mobileMenu.style.display = 'none'; });
+      });
+      document.addEventListener('click', function(event) {
+        if (!menuBtn.contains(event.target) && !mobileMenu.contains(event.target) && mobileMenu.style.display === 'flex') {
+          mobileMenu.style.display = 'none';
+        }
+      });
+    }
+
+    // Carrusel
+    const slides = document.querySelectorAll('.carrusel-slide');
+    const slidesContainer = document.getElementById('carruselSlides');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const dotsContainer = document.getElementById('carruselDots');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    // Crear dots
+    for(let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if(i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+    const dots = document.querySelectorAll('.dot');
+
+    function updateDots() {
+      dots.forEach((dot, i) => {
+        if(i === currentIndex) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+      updateDots();
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      goToSlide(currentIndex);
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      goToSlide(currentIndex);
+    }
+
+    btnNext.addEventListener('click', nextSlide);
+    btnPrev.addEventListener('click', prevSlide);
+
+    // Auto-play cada 5 segundos
+    let autoPlay = setInterval(nextSlide, 5000);
+    const carruselContainer = document.querySelector('.carrusel-container');
+    carruselContainer.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    carruselContainer.addEventListener('mouseleave', () => { autoPlay = setInterval(nextSlide, 5000); });
+  })();
+</script>
+</body>
+</html>
